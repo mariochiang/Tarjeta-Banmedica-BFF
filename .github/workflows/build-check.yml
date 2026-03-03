@@ -1,0 +1,40 @@
+# Este workflow construye y despliega una aplicación NestJS utilizando GitHub Actions.
+# Se compone de varios trabajos secuenciales que incluyen la construcción de la aplicación,
+# la creación y envío de la imagen Docker a Azure, la generación de manifiestos para Kubernetes,
+# y finalmente el despliegue en Kubernetes usando ArgoCD.
+##
+name: Build Check
+run-name: Build Check ${{ github.ref_name }} by ${{ github.actor }}
+# El workflow se activará en los siguientes eventos:
+# 1. Push en las ramas "development", "staging", o "production".
+# 2. Manualmente mediante la opción de "workflow_dispatch" en GitHub.
+on:
+  pull_request:
+    branches: [development]
+    types: [opened]
+jobs:
+    # Primer trabajo: Construcción del proyecto NestJS
+    build-srv:
+        # El entorno se define según la rama a la que se hace push (development, staging, production).
+        environment: ${{ github.ref_name }}
+        # Utiliza el sistema operativo Ubuntu más reciente disponible en GitHub Actions.
+        runs-on: self-al2023-base-org 
+        name: check/node
+        permissions:
+        # Se otorgan los permisos necesarios para autenticación OIDC, lectura de contenidos del repositorio y para publicar paquetes.
+            id-token: write  # Permite la autenticación con OIDC, necesaria para despliegues en nubes como Azure.
+            contents: read  # Permite leer el contenido del repositorio.
+            packages: write  # Permisos necesrarios para publicar paquetes
+        steps:
+            # Acción personalizada para construir el proyecto NestJS #v2.0.2
+            - uses: banmedilabs/action-build-nodejs@v2.1.0
+              with:
+                # Versión de Node Core a utilizar (16)
+                node-version: '20'
+                build-tool: 'npm'
+                install-arg: "--legacy-peer-deps"
+                # Ruta donde se guardará el artefacto generado (binarios compilados).
+                build-artifact-path: './dist'
+                github-token: ${{ secrets.GITHUB_TOKEN }}
+                github-repository-owner: '@banmedica-org'
+                jfrog_token: ${{ secrets.JFROG_TOKEN }}

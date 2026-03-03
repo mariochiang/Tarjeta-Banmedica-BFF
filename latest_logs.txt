@@ -1,0 +1,238 @@
+﻿2025-10-16T21:51:14.9416908Z Current runner version: '2.329.0'
+2025-10-16T21:51:14.9430468Z Runner name: 'vm-shared-github-runner-UHG'
+2025-10-16T21:51:14.9432778Z Runner group name: 'self-al2023-base-org'
+2025-10-16T21:51:14.9434421Z Machine name: 'ip-10-250-3-243'
+2025-10-16T21:51:14.9440380Z ##[group]GITHUB_TOKEN Permissions
+2025-10-16T21:51:14.9445490Z Contents: read
+2025-10-16T21:51:14.9446674Z Metadata: read
+2025-10-16T21:51:14.9447678Z Packages: write
+2025-10-16T21:51:14.9448862Z ##[endgroup]
+2025-10-16T21:51:14.9453282Z Secret source: Actions
+2025-10-16T21:51:14.9455192Z Prepare workflow directory
+2025-10-16T21:51:15.0271652Z Prepare all required actions
+2025-10-16T21:51:15.0328780Z Getting action download info
+2025-10-16T21:51:15.3409909Z Download action repository 'actions/checkout@v4' (SHA:08eba0b27e820071cde6df949e0beb9ba4906955)
+2025-10-16T21:51:15.6615353Z Download action repository 'banmedilabs/action-build-nodejs@v2.0.3' (SHA:1e437a064fff895c1083e0f398244e77f3c31665)
+2025-10-16T21:51:16.0352317Z Getting action download info
+2025-10-16T21:51:16.2107024Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+2025-10-16T21:51:16.6434843Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2025-10-16T21:51:17.2724837Z Complete job name: build/node
+2025-10-16T21:51:17.3631215Z ##[group]Run actions/checkout@v4
+2025-10-16T21:51:17.3632904Z with:
+2025-10-16T21:51:17.3633894Z   repository: banmedica-org/tmpl-srv-nodejs
+2025-10-16T21:51:17.3635622Z   token: ***
+2025-10-16T21:51:17.3636605Z   ssh-strict: true
+2025-10-16T21:51:17.3637528Z   ssh-user: git
+2025-10-16T21:51:17.3638478Z   persist-credentials: true
+2025-10-16T21:51:17.3639504Z   clean: true
+2025-10-16T21:51:17.3640445Z   sparse-checkout-cone-mode: true
+2025-10-16T21:51:17.3641576Z   fetch-depth: 1
+2025-10-16T21:51:17.3642491Z   fetch-tags: false
+2025-10-16T21:51:17.3643423Z   show-progress: true
+2025-10-16T21:51:17.3644423Z   lfs: false
+2025-10-16T21:51:17.3645290Z   submodules: false
+2025-10-16T21:51:17.3646309Z   set-safe-directory: true
+2025-10-16T21:51:17.3647941Z ##[endgroup]
+2025-10-16T21:51:17.5310104Z Syncing repository: banmedica-org/tmpl-srv-nodejs
+2025-10-16T21:51:17.5315009Z ##[group]Getting Git version info
+2025-10-16T21:51:17.5317561Z Working directory is '/home/ec2-user/actions-runner/_work/tmpl-srv-nodejs/tmpl-srv-nodejs'
+2025-10-16T21:51:17.5320817Z [command]/usr/bin/git version
+2025-10-16T21:51:17.5321994Z git version 2.50.1
+2025-10-16T21:51:17.5327989Z ##[endgroup]
+2025-10-16T21:51:17.5336736Z Copying '/home/ec2-user/.gitconfig' to '/home/ec2-user/actions-runner/_work/_temp/634072c1-bec4-4de5-b7fe-10037c437622/.gitconfig'
+2025-10-16T21:51:17.5343799Z Temporarily overriding HOME='/home/ec2-user/actions-runner/_work/_temp/634072c1-bec4-4de5-b7fe-10037c437622' before making global git config changes
+2025-10-16T21:51:17.5349108Z Adding repository directory to the temporary git global config as a safe directory
+2025-10-16T21:51:17.5352067Z [command]/usr/bin/git config --global --add safe.directory /home/ec2-user/actions-runner/_work/tmpl-srv-nodejs/tmpl-srv-nodejs
+2025-10-16T21:51:17.5407853Z [command]/usr/bin/git config --local --get remote.origin.url
+2025-10-16T21:51:17.5439606Z https://github.com/banmedica-org/tmpl-srv-nodejs
+2025-10-16T21:51:17.5470945Z ##[group]Removing previously created refs, to avoid conflicts
+2025-10-16T21:51:17.5478231Z [command]/usr/bin/git rev-parse --symbolic-full-name --verify --quiet HEAD
+2025-10-16T21:51:17.5509956Z refs/heads/development
+2025-10-16T21:51:17.5532201Z [command]/usr/bin/git checkout --detach
+2025-10-16T21:51:17.5578162Z HEAD is now at bec9a91 Fix: Resolve GitHub Actions cache error in self-hosted runners
+2025-10-16T21:51:17.5650623Z [command]/usr/bin/git branch --delete --force development
+2025-10-16T21:51:17.5688723Z Deleted branch development (was bec9a91).
+2025-10-16T21:51:17.5750885Z ##[endgroup]
+2025-10-16T21:51:17.5756860Z [command]/usr/bin/git submodule status
+2025-10-16T21:51:17.6123896Z ##[group]Cleaning the repository
+2025-10-16T21:51:17.6127571Z [command]/usr/bin/git clean -ffdx
+2025-10-16T21:51:17.6176848Z [command]/usr/bin/git reset --hard HEAD
+2025-10-16T21:51:17.6224891Z HEAD is now at bec9a91 Fix: Resolve GitHub Actions cache error in self-hosted runners
+2025-10-16T21:51:17.6238872Z ##[endgroup]
+2025-10-16T21:51:17.6294842Z ##[group]Disabling automatic garbage collection
+2025-10-16T21:51:17.6297461Z [command]/usr/bin/git config --local gc.auto 0
+2025-10-16T21:51:17.6331312Z ##[endgroup]
+2025-10-16T21:51:17.6333905Z ##[group]Setting up auth
+2025-10-16T21:51:17.6342150Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2025-10-16T21:51:17.6390522Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2025-10-16T21:51:17.6763215Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2025-10-16T21:51:17.6809336Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2025-10-16T21:51:17.7188410Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2025-10-16T21:51:17.7262353Z ##[endgroup]
+2025-10-16T21:51:17.7266402Z ##[group]Fetching the repository
+2025-10-16T21:51:17.7278836Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +0413b029c6c91840bc5083d7cccf471465b2fde3:refs/remotes/origin/development
+2025-10-16T21:51:17.9408045Z From https://github.com/banmedica-org/tmpl-srv-nodejs
+2025-10-16T21:51:17.9411967Z  + bec9a91...0413b02 0413b029c6c91840bc5083d7cccf471465b2fde3 -> origin/development  (forced update)
+2025-10-16T21:51:17.9467128Z ##[endgroup]
+2025-10-16T21:51:17.9470518Z ##[group]Determining the checkout info
+2025-10-16T21:51:17.9473454Z ##[endgroup]
+2025-10-16T21:51:17.9475182Z [command]/usr/bin/git sparse-checkout disable
+2025-10-16T21:51:17.9626863Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2025-10-16T21:51:17.9632937Z ##[group]Checking out the ref
+2025-10-16T21:51:17.9636405Z [command]/usr/bin/git checkout --progress --force -B development refs/remotes/origin/development
+2025-10-16T21:51:17.9701703Z Warning: you are leaving 1 commit behind, not connected to
+2025-10-16T21:51:17.9705320Z any of your branches:
+2025-10-16T21:51:17.9707034Z 
+2025-10-16T21:51:17.9708710Z   bec9a91 Fix: Resolve GitHub Actions cache error in self-hosted runners
+2025-10-16T21:51:17.9715440Z 
+2025-10-16T21:51:17.9717125Z If you want to keep it by creating a new branch, this may be a good time
+2025-10-16T21:51:17.9736816Z to do so with:
+2025-10-16T21:51:17.9738000Z 
+2025-10-16T21:51:17.9738880Z  git branch <new-branch-name> bec9a91
+2025-10-16T21:51:17.9740225Z 
+2025-10-16T21:51:17.9760414Z Switched to a new branch 'development'
+2025-10-16T21:51:17.9775489Z branch 'development' set up to track 'origin/development'.
+2025-10-16T21:51:17.9804644Z ##[endgroup]
+2025-10-16T21:51:17.9906558Z [command]/usr/bin/git log -1 --format=%H
+2025-10-16T21:51:18.0187697Z 0413b029c6c91840bc5083d7cccf471465b2fde3
+2025-10-16T21:51:18.0799069Z ##[group]Run if [ -f "package-lock.json" ]; then
+2025-10-16T21:51:18.0801804Z [36;1mif [ -f "package-lock.json" ]; then[0m
+2025-10-16T21:51:18.0804833Z [36;1m  # Create a backup and replace with empty file to disable cache detection[0m
+2025-10-16T21:51:18.0808221Z [36;1m  cp package-lock.json package-lock.json.bak[0m
+2025-10-16T21:51:18.0810738Z [36;1m  echo '{}' > package-lock.json[0m
+2025-10-16T21:51:18.0812828Z [36;1mfi[0m
+2025-10-16T21:51:18.0880805Z shell: /usr/bin/bash -e {0}
+2025-10-16T21:51:18.0882619Z ##[endgroup]
+2025-10-16T21:51:18.1614719Z ##[group]Run banmedilabs/action-build-nodejs@v2.0.3
+2025-10-16T21:51:18.1616931Z with:
+2025-10-16T21:51:18.1618192Z   node-version: 20
+2025-10-16T21:51:18.1621407Z   build-tool: npm
+2025-10-16T21:51:18.1623498Z   install-arg: --legacy-peer-deps
+2025-10-16T21:51:18.1625330Z   artifact-path: ./dist
+2025-10-16T21:51:18.1627824Z   github-token: ***
+2025-10-16T21:51:18.1629505Z   github-repository-owner: @banmedica-org
+2025-10-16T21:51:18.1632934Z   jfrog_token: ***
+2025-10-16T21:51:18.1634499Z   publish-lib: false
+2025-10-16T21:51:18.1636203Z ##[endgroup]
+2025-10-16T21:51:18.2131727Z ##[group]Run actions/checkout@v4
+2025-10-16T21:51:18.2133601Z with:
+2025-10-16T21:51:18.2135181Z   repository: banmedica-org/tmpl-srv-nodejs
+2025-10-16T21:51:18.2137848Z   token: ***
+2025-10-16T21:51:18.2139239Z   ssh-strict: true
+2025-10-16T21:51:18.2140723Z   ssh-user: git
+2025-10-16T21:51:18.2142266Z   persist-credentials: true
+2025-10-16T21:51:18.2144042Z   clean: true
+2025-10-16T21:51:18.2145803Z   sparse-checkout-cone-mode: true
+2025-10-16T21:51:18.2147692Z   fetch-depth: 1
+2025-10-16T21:51:18.2149266Z   fetch-tags: false
+2025-10-16T21:51:18.2150867Z   show-progress: true
+2025-10-16T21:51:18.2152425Z   lfs: false
+2025-10-16T21:51:18.2153937Z   submodules: false
+2025-10-16T21:51:18.2155518Z   set-safe-directory: true
+2025-10-16T21:51:18.2157325Z ##[endgroup]
+2025-10-16T21:51:18.3630409Z Syncing repository: banmedica-org/tmpl-srv-nodejs
+2025-10-16T21:51:18.3633950Z ##[group]Getting Git version info
+2025-10-16T21:51:18.3637327Z Working directory is '/home/ec2-user/actions-runner/_work/tmpl-srv-nodejs/tmpl-srv-nodejs'
+2025-10-16T21:51:18.3668657Z [command]/usr/bin/git version
+2025-10-16T21:51:18.3720393Z git version 2.50.1
+2025-10-16T21:51:18.3754281Z ##[endgroup]
+2025-10-16T21:51:18.3769067Z Copying '/home/ec2-user/.gitconfig' to '/home/ec2-user/actions-runner/_work/_temp/db0d6434-35cd-42ac-84e3-267d79ef504f/.gitconfig'
+2025-10-16T21:51:18.3786715Z Temporarily overriding HOME='/home/ec2-user/actions-runner/_work/_temp/db0d6434-35cd-42ac-84e3-267d79ef504f' before making global git config changes
+2025-10-16T21:51:18.3793847Z Adding repository directory to the temporary git global config as a safe directory
+2025-10-16T21:51:18.3978238Z [command]/usr/bin/git config --global --add safe.directory /home/ec2-user/actions-runner/_work/tmpl-srv-nodejs/tmpl-srv-nodejs
+2025-10-16T21:51:18.3984902Z [command]/usr/bin/git config --local --get remote.origin.url
+2025-10-16T21:51:18.3987707Z https://github.com/banmedica-org/tmpl-srv-nodejs
+2025-10-16T21:51:18.4003215Z ##[group]Removing previously created refs, to avoid conflicts
+2025-10-16T21:51:18.4009849Z [command]/usr/bin/git rev-parse --symbolic-full-name --verify --quiet HEAD
+2025-10-16T21:51:18.4041269Z refs/heads/development
+2025-10-16T21:51:18.4058155Z [command]/usr/bin/git checkout --detach
+2025-10-16T21:51:18.4100434Z HEAD is now at 0413b02 Refine cache workaround: replace package-lock.json content instead of hiding file
+2025-10-16T21:51:18.4106064Z M	package-lock.json
+2025-10-16T21:51:18.4173746Z [command]/usr/bin/git branch --delete --force development
+2025-10-16T21:51:18.4206770Z Deleted branch development (was 0413b02).
+2025-10-16T21:51:18.4267252Z ##[endgroup]
+2025-10-16T21:51:18.4269523Z [command]/usr/bin/git submodule status
+2025-10-16T21:51:18.4653472Z ##[group]Cleaning the repository
+2025-10-16T21:51:18.4655512Z [command]/usr/bin/git clean -ffdx
+2025-10-16T21:51:18.4678176Z Removing package-lock.json.bak
+2025-10-16T21:51:18.4684512Z [command]/usr/bin/git reset --hard HEAD
+2025-10-16T21:51:18.4742371Z HEAD is now at 0413b02 Refine cache workaround: replace package-lock.json content instead of hiding file
+2025-10-16T21:51:18.4754175Z ##[endgroup]
+2025-10-16T21:51:18.4757645Z ##[group]Disabling automatic garbage collection
+2025-10-16T21:51:18.4762581Z [command]/usr/bin/git config --local gc.auto 0
+2025-10-16T21:51:18.4812215Z ##[endgroup]
+2025-10-16T21:51:18.4814754Z ##[group]Setting up auth
+2025-10-16T21:51:18.4826839Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2025-10-16T21:51:18.4867333Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2025-10-16T21:51:18.5225236Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2025-10-16T21:51:18.5256639Z http.https://github.com/.extraheader
+2025-10-16T21:51:18.5272148Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2025-10-16T21:51:18.5318041Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2025-10-16T21:51:18.5793346Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2025-10-16T21:51:18.5888547Z ##[endgroup]
+2025-10-16T21:51:18.5892041Z ##[group]Fetching the repository
+2025-10-16T21:51:18.5898005Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +0413b029c6c91840bc5083d7cccf471465b2fde3:refs/remotes/origin/development
+2025-10-16T21:51:18.7851409Z ##[endgroup]
+2025-10-16T21:51:18.7853545Z ##[group]Determining the checkout info
+2025-10-16T21:51:18.7855705Z ##[endgroup]
+2025-10-16T21:51:18.7856725Z [command]/usr/bin/git sparse-checkout disable
+2025-10-16T21:51:18.7914009Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2025-10-16T21:51:18.7951704Z ##[group]Checking out the ref
+2025-10-16T21:51:18.7959347Z [command]/usr/bin/git checkout --progress --force -B development refs/remotes/origin/development
+2025-10-16T21:51:18.8024314Z Switched to a new branch 'development'
+2025-10-16T21:51:18.8029404Z branch 'development' set up to track 'origin/development'.
+2025-10-16T21:51:18.8040162Z ##[endgroup]
+2025-10-16T21:51:18.8087579Z [command]/usr/bin/git log -1 --format=%H
+2025-10-16T21:51:18.8121505Z 0413b029c6c91840bc5083d7cccf471465b2fde3
+2025-10-16T21:51:18.9500034Z ##[group]Run actions/setup-node@v4
+2025-10-16T21:51:18.9500538Z with:
+2025-10-16T21:51:18.9501273Z   token: ***
+2025-10-16T21:51:18.9501675Z   node-version: 20
+2025-10-16T21:51:18.9502250Z   cache: 5ec22afeee39b7abeb977cd91ac94cfa1b01c154de69d2008a30b686c8c764ee
+2025-10-16T21:51:18.9502898Z   scope: @banmedica-org
+2025-10-16T21:51:18.9503364Z   registry-url: https://npm.pkg.github.com
+2025-10-16T21:51:18.9503864Z   always-auth: false
+2025-10-16T21:51:18.9504258Z   check-latest: false
+2025-10-16T21:51:18.9504635Z ##[endgroup]
+2025-10-16T21:51:19.2883753Z Found in cache @ /home/ec2-user/actions-runner/_work/_tool/node/20.19.5/x64
+2025-10-16T21:51:19.2897089Z ##[group]Environment details
+2025-10-16T21:51:19.5340697Z node: v20.19.5
+2025-10-16T21:51:19.5342287Z npm: 10.8.2
+2025-10-16T21:51:19.5343133Z yarn: 
+2025-10-16T21:51:19.5344709Z ##[endgroup]
+2025-10-16T21:51:19.5378132Z ##[error]Caching for '5ec22afeee39b7abeb977cd91ac94cfa1b01c154de69d2008a30b686c8c764ee' is not supported
+2025-10-16T21:51:19.5529090Z ##[group]Run if [ -f "package-lock.json.bak" ]; then
+2025-10-16T21:51:19.5530034Z [36;1mif [ -f "package-lock.json.bak" ]; then[0m
+2025-10-16T21:51:19.5530732Z [36;1m  mv package-lock.json.bak package-lock.json[0m
+2025-10-16T21:51:19.5531267Z [36;1mfi[0m
+2025-10-16T21:51:19.5538300Z shell: /usr/bin/bash -e {0}
+2025-10-16T21:51:19.5538965Z env:
+2025-10-16T21:51:19.5539595Z   NPM_CONFIG_USERCONFIG: /home/ec2-user/actions-runner/_work/_temp/.npmrc
+2025-10-16T21:51:19.5540321Z   NODE_AUTH_TOKEN: XXXXX-XXXXX-XXXXX-XXXXX
+2025-10-16T21:51:19.5540840Z ##[endgroup]
+2025-10-16T21:51:19.5750229Z Post job cleanup.
+2025-10-16T21:51:19.5862699Z Post job cleanup.
+2025-10-16T21:51:19.7143710Z [command]/usr/bin/git version
+2025-10-16T21:51:19.7197533Z git version 2.50.1
+2025-10-16T21:51:19.7250492Z Copying '/home/ec2-user/.gitconfig' to '/home/ec2-user/actions-runner/_work/_temp/e8b3a15a-a7a4-42e1-a2a1-e9125e6b53c1/.gitconfig'
+2025-10-16T21:51:19.7266425Z Temporarily overriding HOME='/home/ec2-user/actions-runner/_work/_temp/e8b3a15a-a7a4-42e1-a2a1-e9125e6b53c1' before making global git config changes
+2025-10-16T21:51:19.7269701Z Adding repository directory to the temporary git global config as a safe directory
+2025-10-16T21:51:19.7276408Z [command]/usr/bin/git config --global --add safe.directory /home/ec2-user/actions-runner/_work/tmpl-srv-nodejs/tmpl-srv-nodejs
+2025-10-16T21:51:19.7453484Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2025-10-16T21:51:19.7535691Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2025-10-16T21:51:19.8070218Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2025-10-16T21:51:19.8101773Z http.https://github.com/.extraheader
+2025-10-16T21:51:19.8121857Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2025-10-16T21:51:19.8170572Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2025-10-16T21:51:19.8736267Z Post job cleanup.
+2025-10-16T21:51:20.0202498Z [command]/usr/bin/git version
+2025-10-16T21:51:20.0292530Z git version 2.50.1
+2025-10-16T21:51:20.0404687Z Copying '/home/ec2-user/.gitconfig' to '/home/ec2-user/actions-runner/_work/_temp/5484d071-bd35-429e-8724-e08a6c5d1178/.gitconfig'
+2025-10-16T21:51:20.0429816Z Temporarily overriding HOME='/home/ec2-user/actions-runner/_work/_temp/5484d071-bd35-429e-8724-e08a6c5d1178' before making global git config changes
+2025-10-16T21:51:20.0437214Z Adding repository directory to the temporary git global config as a safe directory
+2025-10-16T21:51:20.0453509Z [command]/usr/bin/git config --global --add safe.directory /home/ec2-user/actions-runner/_work/tmpl-srv-nodejs/tmpl-srv-nodejs
+2025-10-16T21:51:20.0545370Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2025-10-16T21:51:20.0660813Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2025-10-16T21:51:20.1239313Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2025-10-16T21:51:20.1326999Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2025-10-16T21:51:20.2141213Z Cleaning up orphan processes

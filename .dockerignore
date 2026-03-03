@@ -1,0 +1,11 @@
+**/.git
+**/.DS_Store
+**/coverage
+**/dist
+**/logs
+**/.scannerwork
+npm-debug.log
+Dockerfile
+.dockerignore
+.git
+package-lock.json
