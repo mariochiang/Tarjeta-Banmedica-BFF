@@ -102,7 +102,7 @@ jobs:
           memory-limit: '256Mi' # Límite máximo de memoria asignada al contenedor.
 
     # Configuración de plataforma Kubernetes.
-          namespace: 'beneficios' # Espacio de nombres donde se desplegarán los recursos.
+          namespace: 'transversales' # Espacio de nombres donde se desplegarán los recursos.
 #          node-selector: 'comn-app' # (Opcional) Selector de nodos si se requiere.
           path-values: 'helm/values.yml' # Ruta al archivo de valores Helm.
           helm-tmpl: 'ebm-tmpl-node-apirest' # Plantilla de Helm para generar los manifiestos.
@@ -138,7 +138,7 @@ jobs:
           # Define el entorno según la rama (desarrollo, staging o producción).
           environment: ${{ github.ref_name }} 
           # Espacio de nombres donde se desplegará la aplicación.
-          app_namespace: 'beneficios'
+          app_namespace: 'transversales'
           # Creates the YAML manifest for review, without performing the actual deployment in Kubernetes
           organization_name: 'banmedica-org' 
           # Nombre del repositorio actual.
