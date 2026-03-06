@@ -28,6 +28,10 @@ export const environments = {
   hostHealthApi: env.HOST_HEALTH_API,
   pathHealthApi: env.PATH_HEALTH_API,
 
+  
+  srvBaseUrl: env.SRV_BASE_URL ?? 'http://localhost:8081',
+  srvTimeoutMs: Number(env.SRV_TIMEOUT_MS) || 10000,
+
   databaseConnection,
 
   pagination: {
@@ -39,15 +43,16 @@ export const environments = {
   DD_VERSION: env.DD_VERSION,
   DD_LOGINYECTION: JSON.parse(env.DD_LOGINYECTION ?? 'true') as boolean,
 
-  databaseConnectionRedis:{
+  databaseConnectionRedis: {
     REDIS_ENABLED: JSON.parse(env.REDIS_ENABLED ?? 'false') as boolean,
-    REDIS_WRITER_HOST:env.REDIS_WRITER_HOST,
-    REDIS_WRITER_PORT:parseInt(env.REDIS_WRITER_PORT )  || 6379,
+    REDIS_WRITER_HOST: env.REDIS_WRITER_HOST,
+    REDIS_WRITER_PORT: parseInt(env.REDIS_WRITER_PORT) || 6379,
     REDIS_WRITER_TIMEOUT_MS: parseInt(env.REDIS_WRITER_TIMEOUT_MS) || 5000,
-    REDIS_WRITER_RETRY_TIMEOUT_MS:parseInt(env.REDIS_WRITER_TIMEOUT_MS) || 2000,
-    REDIS_READER_HOST:env.REDIS_READER_HOST,
-    REDIS_READER_PORT:parseInt(env.REDIS_READER_PORT ) || 6379,
+    REDIS_WRITER_RETRY_TIMEOUT_MS: parseInt(env.REDIS_WRITER_TIMEOUT_MS) || 2000,
+    REDIS_READER_HOST: env.REDIS_READER_HOST,
+    REDIS_READER_PORT: parseInt(env.REDIS_READER_PORT) || 6379,
     REDIS_READER_TIMEOUT_MS: parseInt(env.REDIS_READER_TIMEOUT_MS) || 5000,
-    REDIS_READER_RETRY_TIMEOUT_MS:parseInt(env.REDIS_READER_RETRY_TIMEOUT_MS) || 2000   
-  }
+    REDIS_READER_RETRY_TIMEOUT_MS:
+      parseInt(env.REDIS_READER_RETRY_TIMEOUT_MS) || 2000,
+  },
 };
