@@ -18,6 +18,7 @@ lerna-debug.log*
 
 # IDEs and editors
 /.idea
+/.aiassistant
 .project
 .classpath
 .c9/
@@ -36,5 +37,11 @@ lerna-debug.log*
 .scannerwork
 coverage
 /.nyc_output
+qodana.yaml
 
+# Git specificS
+package-lock.json
 .github/helm/**.txt
+.env-example
+latest_logs.txt
+ 
