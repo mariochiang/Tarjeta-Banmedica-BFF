@@ -1,8 +1,4 @@
 import { AppLogger } from '@banmedica-org/banmedica-libs-logger-nest';
-import {
-  IPoolConfig,
-  oracleUtil,
-} from '@banmedica-org/banmedica-libs-oracle-nest';
 import { RedisConfiguration } from '@banmedica-org/banmedica-libs-redis-nest';
 import { HttpModule } from '@nestjs/axios';
 import { Module, NestModule } from '@nestjs/common';
@@ -24,34 +20,7 @@ export class AppModule implements NestModule {
   constructor(private readonly logger: AppLogger) {}
 
   public async configure() {
-    await this.databaseInit();
     await this.redisInit();
-  }
-
-  async databaseInit(): Promise<void> {
-    try {
-      const dataBasePoolConfig: IPoolConfig = environments.databaseConnection;
-      this.logger.info('Iniciando conexion a base de datos Oracle');
-
-      const oraclePool = await oracleUtil.initializePool(dataBasePoolConfig);
-
-      this.logger.debug(
-        'Se ha establecido la conexion a la base de datos',
-        oraclePool.poolAlias,
-      );
-    } catch (err) {
-      this.logger.error('Error al conectarse a la base de datos:', err);
-
-      this.logger.warn(
-        `Reintentando en ${
-          environments.databaseConnection.retryDelay / 1000
-        } segundos...`,
-      );
-
-      setTimeout(() => {
-        this.databaseInit();
-      }, environments.databaseConnection.retryDelay);
-    }
   }
 
   async redisInit(): Promise<void> {
@@ -92,13 +61,14 @@ export class AppModule implements NestModule {
 
       this.logger.warn(
         `Reintentando en ${
-          environments.databaseConnection.retryDelay / 1000
+          environments.databaseConnectionRedis.REDIS_WRITER_RETRY_TIMEOUT_MS /
+          1000
         } segundos...`,
       );
 
       setTimeout(() => {
         this.redisInit();
-      }, environments.databaseConnection.retryDelay);
+      }, environments.databaseConnectionRedis.REDIS_WRITER_RETRY_TIMEOUT_MS);
     }
   }
 }
