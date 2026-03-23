@@ -1,7 +1,6 @@
 import { AppLogger } from '@banmedica-org/banmedica-libs-logger-nest';
-import { RedisConfiguration } from '@banmedica-org/banmedica-libs-redis-nest';
 import { HttpModule } from '@nestjs/axios';
-import { Module, NestModule } from '@nestjs/common';
+import { Module } from '@nestjs/common';
 import { environments } from './common/config/environments';
 import { PermisosModule } from './modules/permisos/permisos.module';
 
@@ -16,59 +15,4 @@ import { PermisosModule } from './modules/permisos/permisos.module';
   controllers: [],
   providers: [AppLogger],
 })
-export class AppModule implements NestModule {
-  constructor(private readonly logger: AppLogger) {}
-
-  public async configure() {
-    await this.redisInit();
-  }
-
-  async redisInit(): Promise<void> {
-    try {
-      if (!environments.databaseConnectionRedis.REDIS_ENABLED) {
-        this.logger.warn(
-          'La conexión a Redis está deshabilitada en la configuración.',
-        );
-        return;
-      }
-
-      this.logger.info('Iniciando conexión a Redis');
-
-      RedisConfiguration.initialize(
-        {
-          host: environments.databaseConnectionRedis.REDIS_WRITER_HOST,
-          port: environments.databaseConnectionRedis.REDIS_WRITER_PORT,
-          retryStrategyMs:
-            environments.databaseConnectionRedis
-              .REDIS_WRITER_RETRY_TIMEOUT_MS,
-          connectTimeoutMs:
-            environments.databaseConnectionRedis.REDIS_WRITER_TIMEOUT_MS,
-        },
-        {
-          host: environments.databaseConnectionRedis.REDIS_READER_HOST,
-          port: environments.databaseConnectionRedis.REDIS_READER_PORT,
-          retryStrategyMs:
-            environments.databaseConnectionRedis
-              .REDIS_READER_RETRY_TIMEOUT_MS,
-          connectTimeoutMs:
-            environments.databaseConnectionRedis.REDIS_READER_TIMEOUT_MS,
-        },
-      );
-
-      this.logger.debug('Conexión a Redis establecida correctamente');
-    } catch (err) {
-      this.logger.error('Error al conectarse a Redis:', err);
-
-      this.logger.warn(
-        `Reintentando en ${
-          environments.databaseConnectionRedis.REDIS_WRITER_RETRY_TIMEOUT_MS /
-          1000
-        } segundos...`,
-      );
-
-      setTimeout(() => {
-        this.redisInit();
-      }, environments.databaseConnectionRedis.REDIS_WRITER_RETRY_TIMEOUT_MS);
-    }
-  }
-}
+export class AppModule {}
