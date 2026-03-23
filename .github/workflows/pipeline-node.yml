@@ -86,7 +86,7 @@ jobs:
           memory-limit: '256Mi'
 
           namespace: 'transversales'
-          path-values: '.github/helm/values.yml'
+          path-values: 'helm/values.yml'
           helm-tmpl: 'ebm-tmpl-node-apirest'
           registry-name: ${{ vars.REGISTRY_NAME }}
 
