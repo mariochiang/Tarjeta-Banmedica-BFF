@@ -28,3 +28,7 @@ config:
 secret:
   name: __POD__-secret
   data: {}
+
+image:
+  repository: "#{REGISTRY_NAME}#/isp-bff-transversales-consentimiento"
+  tag: "#{GITHUB_SHA}#"
