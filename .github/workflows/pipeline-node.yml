@@ -80,10 +80,10 @@ jobs:
           readiness-timeoutSeconds: 5
           readiness-failureThreshold: 3
 
-          cpu-base: '150m'
-          memory-base: '128Mi'
-          cpu-limit: '250m'
-          memory-limit: '256Mi'
+          cpu-base: '250m'
+          memory-base: '256Mi'
+          cpu-limit: '500m'
+          memory-limit: '512Mi'
 
           namespace: 'transversales'
           path-values: 'helm/values.yml'
@@ -101,7 +101,7 @@ jobs:
           ingress-enabled: true
           ingress-tls: false
           ingress-secret-name: ${{ vars.INGRESS_SECRET_NAME }}
-          service-port: '8080'
+          service-port: '3000'
 
   update-repo-config:
     needs: manifests
