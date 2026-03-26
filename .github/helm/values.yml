@@ -28,15 +28,3 @@ config:
 secret:
   name: __POD__-secret
   data: {}
-
-image:
-  repository: "#{REGISTRY_NAME}#/isp-bff-transversales-consentimiento"
-  tag: "#{GITHUB_SHA}#"
-
-resources:
-  limits:
-    cpu: 500m
-    memory: 512Mi
-  requests:
-    cpu: 200m
-    memory: 256Mi
