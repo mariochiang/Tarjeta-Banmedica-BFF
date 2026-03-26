@@ -20,5 +20,5 @@ REDIS_READER_PORT=0
 REDIS_READER_RETRY_TIMEOUT_MS=10000
 REDIS_READER_TIMEOUT_MS=10000
 REGISTRY_NAME=isaprebanmedica.azurecr.io
-SRV_BASE_URL=http://isp-srv-transversales-consentimiento
+SRV_BASE_URL=http://isp-srv-transversales-consentimiento.tranversales-dev.svc.cluster.local:3000
 SRV_TIMEOUT_MS=10000
