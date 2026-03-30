@@ -14,9 +14,17 @@ export class PermisosController {
     required: true,
     description: 'Solo desarrollo: rutAfiliado para simular sesión',
   })
+  @ApiHeader({
+    name: 'x-isapre',
+    required: true,
+    description: 'Solo desarrollo: isapre para simular sesión (B = Banmedica, T = Vida Tres)',
+  })
   @Get('lista')
-  async lista(@Headers('x-rut-afiliado') rutAfiliado: string) {
-    return this.service.lista(rutAfiliado);
+  async lista(
+    @Headers('x-rut-afiliado') rutAfiliado: string,
+    @Headers('x-isapre') isapre: string,
+  ) {
+    return this.service.lista(rutAfiliado, isapre);
   }
 
   @ApiQuery({

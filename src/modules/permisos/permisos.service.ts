@@ -10,36 +10,37 @@ import { RevocarConsentimientoDto } from './dto/revocar-consentimiento.dto';
 export class PermisosService {
   constructor(private readonly http: HttpService) {}
 
-  async lista(rutAfiliado: string) {
-    const url = `${environments.srvBaseUrl}/api/v1/permisos/lista`;
+  async lista(rutAfiliado: string, isapre: string) {
+  const url = `${environments.srvBaseUrl}/api/v1/permisos/lista`;
 
-    try {
-      const { data } = await lastValueFrom(
-        this.http.get(url, {
-          headers: {
-            'x-rut-afiliado': rutAfiliado,
-          },
-          timeout: environments.srvTimeoutMs,
-        }),
-      );
+  try {
+    const { data } = await lastValueFrom(
+      this.http.get(url, {
+        headers: {
+          'x-rut-afiliado': rutAfiliado,
+          'x-isapre': isapre,
+        },
+        timeout: environments.srvTimeoutMs,
+      }),
+    );
 
-      return data;
-    } catch (err) {
-      const ax = err as AxiosError<any>;
+    return data;
+  } catch (err) {
+    const ax = err as AxiosError<any>;
 
-      if (ax.response) {
-        throw new HttpException(
-          ax.response.data ?? { message: ax.message },
-          ax.response.status,
-        );
-      }
-
+    if (ax.response) {
       throw new HttpException(
-        { message: ax.message ?? 'Error llamando a SRV' },
-        502,
+        ax.response.data ?? { message: ax.message },
+        ax.response.status,
       );
     }
+
+    throw new HttpException(
+      { message: ax.message ?? 'Error llamando a SRV' },
+      502,
+    );
   }
+}
 
   async mandato(token: string, rutAfiliado: string) {
     const url = `${environments.srvBaseUrl}/api/v1/permisos/mandato`;
