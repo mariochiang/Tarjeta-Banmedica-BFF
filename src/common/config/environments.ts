@@ -14,6 +14,9 @@ export const environments = {
   srvBaseUrl: env.SRV_BASE_URL ?? 'http://localhost:8081',
   srvTimeoutMs: Number(env.SRV_TIMEOUT_MS) || 10000,
 
+  // 👇 NUEVO
+  frontBaseUrl: env.FRONT_BASE_URL ?? 'http://localhost:3000',
+
   pagination: {
     defaultPageSize: Number(env.PAGINATION_DEFAULT_PAGE_SIZE) || 20,
   },
