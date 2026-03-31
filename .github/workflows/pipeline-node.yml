@@ -98,7 +98,7 @@ jobs:
           ingress-class-name: 'nginx-internal'
           ingress-host: ${{ vars.INGRESS_HOST }}
           ingress-path: '["/"]'
-          ingress-enabled: true
+          ingress-enabled: false
           ingress-tls: false
           ingress-secret-name: ${{ vars.INGRESS_SECRET_NAME }}
           service-port: '3000'
