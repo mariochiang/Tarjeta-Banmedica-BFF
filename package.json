@@ -21,6 +21,7 @@
     "@banmedica-org/banmedica-libs-logger-nest": "1.1.0",
     "@banmedica-org/banmedica-libs-oracle-nest": "1.2.0",
     "@banmedica-org/banmedica-libs-redis-nest": "1.0.0",
+    "@banmedica-org/banmedica-main-libs": "^11.0.0",
     "@nestjs/axios": "4.0.0",
     "@nestjs/common": "^11.0.0",
     "@nestjs/core": "11.0.19",
