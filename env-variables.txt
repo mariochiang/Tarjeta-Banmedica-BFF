@@ -22,3 +22,5 @@ REDIS_READER_TIMEOUT_MS=10000
 REGISTRY_NAME=isaprebanmedica.azurecr.io
 SRV_BASE_URL=http://isp-srv-transversales-consentimiento.transversales-dev.svc.cluster.local:3000
 SRV_TIMEOUT_MS=30000
+FRAMEWORK_HOST=http://dev-api-wrapper-oci.preprod.oci.banmedica.cl
+FRAMEWORK_TIMEOUT=5000
