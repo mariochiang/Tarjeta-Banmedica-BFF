@@ -101,7 +101,7 @@ jobs:
           ingress-enabled: false
           ingress-tls: false
           ingress-secret-name: ${{ vars.INGRESS_SECRET_NAME }}
-          service-port: '3000'
+          service-port: '8080'
 
   update-repo-config:
     needs: manifests

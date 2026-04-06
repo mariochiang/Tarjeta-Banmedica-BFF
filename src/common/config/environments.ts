@@ -1,6 +1,6 @@
 import { env } from 'process';
 
-export const MODULE_ID = 'consentimientoweb';
+export const MODULE_ID = 'admpermisos';
 export const COMMON_MODULE = 'comun';
 export const CHANNEL_ID = 'C_0000WEB';
 export const AGENCY_ID = 'web001';

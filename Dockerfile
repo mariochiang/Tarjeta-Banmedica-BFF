@@ -86,6 +86,6 @@ COPY --from=builder /usr/src/app/node_modules ./node_modules
 
 USER 10001
 
-EXPOSE 3000
+EXPOSE 8080
 
 CMD ["node", "dist/main.js"]
