@@ -3,27 +3,33 @@ import { ApiBody, ApiHeader, ApiQuery, ApiTags } from '@nestjs/swagger';
 import { AutorizarConsentimientoDto } from './dto/autorizar-consentimiento.dto';
 import { RevocarConsentimientoDto } from './dto/revocar-consentimiento.dto';
 import { PermisosService } from './permisos.service';
+import { Afiliado } from '@banmedica-org/banmedica-main-libs/dist/session/session.decorator';
+import { ISessionNew } from './dto/session.model';
 
 @ApiTags('Permisos')
 @Controller('v1/permisos')
 export class PermisosController {
   constructor(private readonly service: PermisosService) {}
 
+  
+
   @ApiHeader({
     name: 'x-rut-afiliado',
     required: true,
-    description: 'Solo desarrollo: rutAfiliado para simular sesión',
+    description: 'Solo desarrollo: rutAfiliado para simular sesion',
   })
   @ApiHeader({
     name: 'x-isapre',
     required: true,
-    description: 'Solo desarrollo: isapre para simular sesión (B = Banmedica, T = Vida Tres)',
+    description: 'Solo desarrollo: isapre para simular sesion (B = Banmedica, T = Vida Tres)',
   })
   @Get('lista')
   async lista(
     @Headers('x-rut-afiliado') rutAfiliado: string,
+    @Afiliado() sesion: ISessionNew,
     @Headers('x-isapre') isapre: string,
   ) {
+sesion.data.rut;
     return this.service.lista(rutAfiliado, isapre);
   }
 
@@ -35,7 +41,7 @@ export class PermisosController {
   @ApiHeader({
     name: 'x-rut-afiliado',
     required: true,
-    description: 'Solo desarrollo: rutAfiliado para simular sesión',
+    description: 'Solo desarrollo: rutAfiliado para simular sesion',
   })
   @Get('mandato')
   async mandato(
@@ -48,7 +54,7 @@ export class PermisosController {
   @ApiHeader({
     name: 'x-rut-afiliado',
     required: true,
-    description: 'Solo desarrollo: rutAfiliado para simular sesión',
+    description: 'Solo desarrollo: rutAfiliado para simular sesion',
   })
   @ApiBody({
     type: AutorizarConsentimientoDto,
@@ -64,7 +70,7 @@ export class PermisosController {
   @ApiHeader({
     name: 'x-rut-afiliado',
     required: true,
-    description: 'Solo desarrollo: rutAfiliado para simular sesión',
+    description: 'Solo desarrollo: rutAfiliado para simular sesion',
   })
   @ApiBody({
     type: RevocarConsentimientoDto,
