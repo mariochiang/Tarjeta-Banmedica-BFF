@@ -1,16 +1,16 @@
 import { env } from 'process';
-export const MODULE_ID = 'presupuestadorweb'; // NOMBE DEL MUDOLO DEFINIDO EN FRAMEWORK
+
+export const MODULE_ID = 'presupuestadorweb';
 export const COMMON_MODULE = 'comun';
 export const CHANNEL_ID = 'C_0000WEB';
+export const AGENCY_ID = 'web001';
 
 export const environments = {
   env: env.NODE_ENV,
   logLevel: env.LOG_LEVEL,
   port: Number(env.PORT) || 3000,
   serverTimeout: Number(env.SERVER_TIMEOUT_MS) || 150000,
-
   httpTimeout: Number(env.HTTP_TIMEOUT_MS) || 5000,
-
   hostHealthApi: env.HOST_HEALTH_API,
   pathHealthApi: env.PATH_HEALTH_API,
 
